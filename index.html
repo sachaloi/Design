@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histoire du Design — Cours Accéléré</title>
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --paper: #f7f4ef;
+      --accent: #e63946;
+      --gold: #f4a261;
+      --teal: #2a9d8f;
+      --violet: #6a4c93;
+      --blue: #457b9d;
+      --muted: #6b6b7b;
+      --border: #e0dbd0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--ink);
+      color: #fff;
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,.03) 40px,
+        rgba(255,255,255,.03) 80px
+      );
+    }
+
+    .hero-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #aaa;
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 2px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: opacity .2s;
+    }
+
+    .hero-cta:hover { opacity: .85; }
+
+    /* NAV STICKY */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sticky-nav a {
+      color: #999;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      white-space: nowrap;
+      transition: color .2s, background .2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .sticky-nav a:hover {
+      color: #fff;
+      border-bottom-color: var(--gold);
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ERA SECTIONS */
+    .era {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .era:last-child { border-bottom: none; }
+
+    .era-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .era-date {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #fff;
+      background: var(--era-color, var(--ink));
+      padding: 6px 12px;
+      border-radius: 2px;
+      white-space: nowrap;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .era h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .era h2 small {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .era p {
+      margin-bottom: 18px;
+      color: #2d2d3a;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      border-left: 4px solid var(--era-color, var(--accent));
+      background: rgba(0,0,0,.03);
+      padding: 18px 22px;
+      margin: 28px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .callout strong {
+      display: block;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--era-color, var(--accent));
+      margin-bottom: 8px;
+    }
+
+    /* QUOTE */
+    blockquote {
+      margin: 32px 0;
+      padding: 24px 28px;
+      background: var(--ink);
+      color: #f0ebe0;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    blockquote::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      line-height: 1;
+      opacity: .7;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+    }
+
+    /* FIGURES ROW */
+    .figures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .figure-card {
+      flex: 1 1 180px;
+      background: var(--ink);
+      color: #f0ebe0;
+      padding: 16px 18px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .figure-card .name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--gold);
+    }
+
+    .figure-card .role {
+      font-size: 0.78rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+      color: #aaa;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* KEY CONCEPT pill */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .concept {
+      border: 1.5px solid var(--era-color, var(--border));
+      padding: 16px 18px;
+      border-radius: 4px;
+    }
+
+    .concept .label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--era-color, var(--muted));
+      margin-bottom: 6px;
+    }
+
+    .concept p { margin: 0; font-size: 0.92rem; }
+
+    /* TIMELINE CONNECTOR */
+    .connector {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0;
+      color: var(--border);
+      font-size: 1.5rem;
+    }
+
+    /* BIG STAT */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 28px 0;
+    }
+
+    .stat {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 4px;
+    }
+
+    .stat .number {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat .label {
+      font-size: 0.78rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    /* SPECIAL: DOUBLE DIAMOND */
+    .diamond-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 0;
+      margin: 28px 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .diamond-phase {
+      padding: 18px 14px;
+      text-align: center;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .diamond-phase .phase-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .dp1 { background: #457b9d; }
+    .dp2 { background: #2a9d8f; }
+    .dp3 { background: #f4a261; color: var(--ink); }
+    .dp4 { background: #e63946; }
+
+    /* DT PROCESS */
+    .dt-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 28px 0;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dt-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+
+    .dt-step:last-child { border-bottom: none; }
+    .dt-step:hover { background: rgba(0,0,0,.03); }
+
+    .dt-step .num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--era-color, var(--accent));
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+      margin-top: 2px;
+    }
+
+    .dt-step h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .dt-step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* FINAL SECTION */
+    .final {
+      background: var(--ink);
+      color: #f0ebe0;
+      padding: 72px 40px;
+      text-align: center;
+    }
+
+    .final h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+
+    .final p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: #bbb;
+      font-size: 1.05rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #ddd;
+      padding: 8px 16px;
+      border-radius: 2px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .era-header { flex-direction: column; gap: 10px; }
+      .diamond-diagram { grid-template-columns: 1fr 1fr; }
+      .sticky-nav { justify-content: flex-start; }
+      .hero { padding: 60px 24px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Cours accéléré · Design</p>
+  <h1>L'Histoire du Design<br><em>de l'artisan au designer thinking</em></h1>
+  <p class="hero-sub">Tu viens de découvrir le Design Thinking et l'UCD ? Voici comment on en est arrivé là — en moins d'une heure de lecture.</p>
+  <a href="#artisanat" class="hero-cta">Commencer le voyage →</a>
+</section>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <a href="#artisanat">Artisanat</a>
+  <a href="#revolution">Révolution</a>
+  <a href="#bauhaus">Bauhaus</a>
+  <a href="#fonctionnalisme">Fonctionnalisme</a>
+  <a href="#postmoderne">Post-moderne</a>
+  <a href="#ucd">UCD</a>
+  <a href="#dt">Design Thinking</a>
+  <a href="#aujourdhui">Aujourd'hui</a>
+</nav>
+
+<!-- ─── ÈRE 1 ─── -->
+<section id="artisanat" class="era" style="--era-color: #8b5e3c;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">Avant 1760</span>
+      <h2>L'Artisanat & la Beauté Utile <small>Quand l'objet était fait à la main, une fois, pour quelqu'un</small></h2>
+    </div>
+
+    <p>Pendant des millénaires, « designer » un objet et le fabriquer, c'était la même chose. Le cordonnier concevait la chaussure <em>et</em> la taillait. La chaise d'un maître ébéniste était unique, adaptée à son commanditaire, matérialisée dans un matériau noble par un geste maîtrisé.</p>
+
+    <p>Il n'y avait pas encore de « design » en tant que discipline — mais les grands principes vitruviens (l'architecte romain du Ier siècle av. J.-C.) posaient déjà les trois piliers d'un bon objet :</p>
+
+    <div class="concept-grid">
+      <div class="concept">
+        <p class="label">Firmitas</p>
+        <p><strong>La solidité</strong> — l'objet doit tenir dans le temps.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Utilitas</p>
+        <p><strong>L'utilité</strong> — l'objet doit remplir sa fonction.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Venustas</p>
+        <p><strong>La beauté</strong> — l'objet doit être agréable à voir et à toucher.</p>
+      </div>
+    </div>
+
+    <p>Ce trépied conceptuel va traverser toute l'histoire du design. On le retrouvera, reformulé, jusque dans les principes UX du XXIe siècle.</p>
+
+    <div class="callout">
+      <strong>À retenir</strong>
+      Le design pré-industriel = <strong>savoir-faire + intention esthétique + usage</strong>. La conception et la fabrication sont dans les mêmes mains. Le "designer" est encore l'artisan.
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 2 ─── -->
+<section id="revolution" class="era" style="--era-color: #c0392b;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">1760 – 1900</span>
+      <h2>La Révolution Industrielle <small>La rupture fondatrice — et la première crise du design</small></h2>
+    </div>
+
+    <p>La machine à vapeur change tout. Pour la première fois, un objet peut être produit en série, à des milliers d'exemplaires identiques. La conception (<em>design</em>) et la fabrication (<em>making</em>) se <strong>séparent</strong> définitivement. Le designer naît comme rôle distinct.</p>
+
+    <p>Mais cette révolution crée une crise immédiate : les objets de masse sont laids, mal proportionnés, surchargés d'ornements qui imitent les riches sans comprendre leur logique. La qualité s'effondre.</p>
+
+    <blockquote>
+      "Un objet bien conçu n'a pas besoin d'ornement. L'ornement est un crime."
+      <cite>— Adolf Loos, architecte viennois, 1908</cite>
+    </blockquote>
+
+    <p>La réaction ne tarde pas. En Angleterre, <strong>William Morris</strong> et le mouvement <em>Arts & Crafts</em> (1880) lancent le premier grand débat du design moderne : faut-il revenir à l'artisanat, ou apprendre à maîtriser la machine ?</p>
+
+    <div class="figures">
+      <div class="figure-card">
+        <p class="name">William Morris</p>
+        <p class="role">Arts & Crafts, 1880</p>
+        Rejette la production industrielle. Prône le retour à l'artisanat médiéval, aux matériaux naturels, à la beauté du geste. Fondateur du mouvement Arts & Crafts.
+      </div>
+      <div class="figure-card">
+        <p class="name">Peter Behrens</p>
+        <p class="role">AEG, 1907</p>
+        Considéré comme le <em>premier designer industriel</em>. Engagé par AEG, il conçoit l'identité visuelle, les affiches, les lampes, les usines. Le design d'entreprise est né.
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Le tournant clef</strong>
+      L'industrie invente le design en séparant la conception de la fabrication. Mais elle crée aussi un problème que tout le XXe siècle va tenter de résoudre : <strong>comment faire des objets industriels qui soient beaux ET utiles ?</strong>
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 3 ─── -->
+<section id="bauhaus" class="era" style="--era-color: #e63946;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">1919 – 1933</span>
+      <h2>Le Bauhaus <small>L'école qui a inventé le design moderne</small></h2>
+    </div>
+
+    <p>Weimar, Allemagne, 1919. Walter Gropius fonde le <strong>Bauhaus</strong> — littéralement "maison de la construction". C'est l'école la plus influente de l'histoire du design. Son principe radical : <em>réunir les arts, les métiers et la technologie</em>.</p>
+
+    <p>Fini la séparation beaux-arts / arts appliqués. Au Bauhaus, l'étudiant apprend à dessiner, à sculpter, à peindre, à tisser <em>et</em> à concevoir pour l'industrie. Chaque atelier a deux maîtres : un artiste et un artisan.</p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <p class="number">14</p>
+        <p class="label">Années d'existence</p>
+      </div>
+      <div class="stat">
+        <p class="number">1300</p>
+        <p class="label">Étudiants formés</p>
+      </div>
+      <div class="stat">
+        <p class="number">∞</p>
+        <p class="label">Influence sur le monde</p>
+      </div>
+    </div>
+
+    <p>La devise est simple mais révolutionnaire : <strong>"La forme suit la fonction"</strong>. Un objet bien conçu n'a pas besoin d'ornements ajoutés : sa beauté émerge de la parfaite adéquation entre sa forme et son usage.</p>
+
+    <blockquote>
+      "Le but ultime de toute activité créatrice est l'architecture."
+      <cite>— Walter Gropius, manifeste du Bauhaus, 1919</cite>
+    </blockquote>
+
+    <div class="figures">
+      <div class="figure-card">
+        <p class="name">Walter Gropius</p>
+        <p class="role">Fondateur, 1919</p>
+        Architecte et pédagogue. Fusionne arts et artisanat dans une école unique. Pensée le design comme synthèse de toutes les disciplines créatives.
+      </div>
+      <div class="figure-card">
+        <p class="name">Marcel Breuer</p>
+        <p class="role">Mobilier</p>
+        Invente la chaise tubulaire en acier en s'inspirant du guidon de vélo. Design et industrie enfin réconciliés.
+      </div>
+      <div class="figure-card">
+        <p class="name">Herbert Bayer</p>
+        <p class="role">Typographie</p>
+        Crée des systèmes typographiques universels. Ancêtre de l'identité visuelle moderne.
+      </div>
+    </div>
+
+    <p>Le Bauhaus est fermé en 1933 par les nazis. Mais ses professeurs fuient aux États-Unis et en Europe, disséminant ses principes partout. C'est la diaspora créative la plus fertile du XXe siècle.</p>
+
+    <div class="callout">
+      <strong>L'héritage Bauhaus dans ton quotidien</strong>
+      L'IKEA, le MacBook, la police Helvetica, les applications mobiles au design épuré : tout ça hérite directement de l'esthétique Bauhaus. <strong>Moins mais mieux. Forme = fonction.</strong>
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 4 ─── -->
+<section id="fonctionnalisme" class="era" style="--era-color: #457b9d;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">1940 – 1970</span>
+      <h2>Le Fonctionnalisme & le Style International <small>Le design s'industrialise, se mondialise… et se déhumanise</small></h2>
+    </div>
+
+    <p>L'après-guerre est une période de reconstruction massive. Le design se met au service de la société : logements, mobilier, produits du quotidien — tout doit être fonctionnel, reproductible, accessible. C'est le triomphe du <strong>style international</strong>.</p>
+
+    <p>Les designers américains comme <strong>Charles et Ray Eames</strong> explorent les nouveaux matériaux (bois moulé, fibre de verre, plastique) pour créer des meubles à la fois beaux et abordables. En Europe, Dieter Rams chez Braun développe ses fameux <strong>10 principes du bon design</strong>.</p>
+
+    <blockquote>
+      "Un bon design est aussi peu de design que possible."
+      <cite>— Dieter Rams</cite>
+    </blockquote>
+
+    <div class="concept-grid">
+      <div class="concept">
+        <p class="label">Bon design est</p>
+        <p>Innovant · Utile · Esthétique · Compréhensible · Discret · Honnête · Durable · Minutieux · Écologique · <strong>Simple</strong></p>
+      </div>
+      <div class="concept">
+        <p class="label">Influence directe</p>
+        <p>Jony Ive, chief designer d'Apple, cite Dieter Rams comme son influence principale. L'iPhone doit beaucoup à l'esthétique Braun des années 60.</p>
+      </div>
+    </div>
+
+    <p>Mais à la fin des années 60, une critique monte : ce design fonctionnaliste est <em>froid</em>, <em>déshumanisé</em>, <em>arrogant</em>. Il impose une vision du monde à l'utilisateur plutôt que de s'adapter à lui. Le gratin des designers décide ce qui est beau. L'utilisateur subit.</p>
+
+    <div class="callout">
+      <strong>Le problème fondateur de l'UCD</strong>
+      Le fonctionnalisme part du principe que le designer sait mieux que l'utilisateur ce dont il a besoin. C'est contre cette arrogance que naîtront, 20 ans plus tard, le User-Centered Design et le Design Thinking.
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 5 ─── -->
+<section id="postmoderne" class="era" style="--era-color: #6a4c93;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">1970 – 1990</span>
+      <h2>Le Post-modernisme <small>La rébellion contre la perfection froide</small></h2>
+    </div>
+
+    <p>Les années 70 sont une décennie de remise en cause. "Less is more", le mantra moderniste, est retourné en dérision : "Less is a bore" (Venturi). Le design s'autorise enfin à jouer, à ironiquer, à être impur.</p>
+
+    <p>En Italie, le groupe <strong>Memphis</strong> (fondé par Ettore Sottsass en 1981) explose tous les codes : couleurs criardes, formes géométriques absurdes, matières lamifiées kitsch. C'est un manifeste anti-fonctionnaliste. Un choc esthétique mondial.</p>
+
+    <div class="figures">
+      <div class="figure-card">
+        <p class="name">Ettore Sottsass</p>
+        <p class="role">Memphis Group, 1981</p>
+        "La bibliothèque Carlton" — une étagère en forme de créature alien. Inutilisable ou presque. Provocatrice. Mais libératrice.
+      </div>
+      <div class="figure-card">
+        <p class="name">Philippe Starck</p>
+        <p class="role">Design star, 1980s</p>
+        Rend le design grand public, narratif, séduisant. Son presse-citron Juicy Salif est inutilisable mais iconique. Il démocratise l'objet culturel.
+      </div>
+    </div>
+
+    <p>Le post-modernisme libère le design de la dictature de la fonction pure — mais il ne résout pas non plus la question centrale : <em>qui est l'utilisateur, et qu'est-ce qu'il veut vraiment ?</em> Cette question sera la grande obsession de la décennie suivante.</p>
+
+    <div class="callout">
+      <strong>Ce que le post-modernisme a appris au design</strong>
+      Un objet a une <strong>dimension émotionnelle et culturelle</strong> irréductible à son utilité. Le design communique des valeurs, raconte des histoires. Cette idée sera fondamentale dans l'UX design des années 2000.
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 6 ─── -->
+<section id="ucd" class="era" style="--era-color: #2a9d8f;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">1986 – 2000</span>
+      <h2>Le User-Centered Design <small>Mettre l'humain au centre — enfin</small></h2>
+    </div>
+
+    <p>En 1986, un ingénieur cognitif chez Apple publie un livre qui va changer le monde du design. Son nom : <strong>Don Norman</strong>. Le livre : <em>The Design of Everyday Things</em> (1988).</p>
+
+    <p>Sa thèse est simple et radicale : <strong>si l'utilisateur fait une erreur, c'est la faute du designer, pas de l'utilisateur.</strong> Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design de la porte qui est mauvais.</p>
+
+    <blockquote>
+      "Quand les gens font des erreurs avec les objets, ils se disent qu'ils sont stupides. En réalité, c'est le design qui est stupide."
+      <cite>— Don Norman, The Design of Everyday Things</cite>
+    </blockquote>
+
+    <div class="concept-grid">
+      <div class="concept">
+        <p class="label">Affordance</p>
+        <p>Un objet doit <em>suggérer</em> son usage. Une poignée invite à saisir. Un bouton invite à appuyer.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Feedback</p>
+        <p>Toute action doit produire une réponse visible ou audible. L'utilisateur doit savoir ce qu'il a fait.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Modèle mental</p>
+        <p>Le design doit correspondre à la façon dont l'utilisateur <em>pense</em> que l'objet fonctionne.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Mapping</p>
+        <p>La relation entre contrôles et effets doit être intuitive. Les boutons de gauche commandent ce qui est à gauche.</p>
+      </div>
+    </div>
+
+    <p>Ces concepts fondent le <strong>User-Centered Design (UCD)</strong> : une méthode de conception qui place l'utilisateur au cœur du processus, avec des cycles d'observation, de prototypage et de test itératifs.</p>
+
+    <div class="callout">
+      <strong>Le principe fondamental de l'UCD</strong>
+      1. Observer les vrais utilisateurs dans leur vrai contexte. <br>
+      2. Définir leurs vrais besoins (pas ce qu'ils disent vouloir, mais ce dont ils ont vraiment besoin). <br>
+      3. Prototyper des solutions. <br>
+      4. Tester et itérer. <br>
+      5. Recommencer.
+    </div>
+
+    <p>En parallèle, l'essor du <strong>Web et des interfaces numériques</strong> dans les années 90 crée un nouveau champ : l'<strong>UX Design</strong> (User Experience Design). Pour la première fois, le produit n'est plus physique — c'est une expérience. Et l'expérience, par définition, est centrée sur celui qui la vit.</p>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 7 ─── -->
+<section id="dt" class="era" style="--era-color: #f4a261;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">2000 – 2015</span>
+      <h2>Le Design Thinking <small>Transformer la méthode du designer en outil universel</small></h2>
+    </div>
+
+    <p>À l'aube des années 2000, une question émerge dans les grandes entreprises et écoles de management : <em>comment innover face à des problèmes complexes ?</em> La réponse vient du design.</p>
+
+    <p><strong>IDEO</strong>, cabinet de design fondé par David Kelley à Palo Alto, et la <strong>d.school de Stanford</strong> formalisent une approche : le <em>Design Thinking</em>. L'idée : les designers ont développé des façons de penser et de résoudre des problèmes que tout le monde peut apprendre et appliquer — pas seulement pour concevoir des objets, mais pour résoudre n'importe quel problème complexe.</p>
+
+    <div class="dt-steps" style="--era-color: #f4a261;">
+      <div class="dt-step">
+        <span class="num">1</span>
+        <div>
+          <h4>Empathie (Empathize)</h4>
+          <p>Observer, interviewer, se mettre dans la peau de l'utilisateur. Suspendre ses propres certitudes. Comprendre le problème vécu, pas le problème supposé.</p>
+        </div>
+      </div>
+      <div class="dt-step">
+        <span class="num">2</span>
+        <div>
+          <h4>Définition (Define)</h4>
+          <p>Synthétiser les observations en un énoncé de problème actionnable. Le fameux "Comment pourrions-nous…?" (How Might We). Définir le bon problème, c'est déjà 50% de la solution.</p>
+        </div>
+      </div>
+      <div class="dt-step">
+        <span class="num">3</span>
+        <div>
+          <h4>Idéation (Ideate)</h4>
+          <p>Générer un maximum d'idées sans filtre ni jugement. Quantité avant qualité. Le jugement tue la créativité ; on l'applique après, pas pendant.</p>
+        </div>
+      </div>
+      <div class="dt-step">
+        <span class="num">4</span>
+        <div>
+          <h4>Prototype (Prototype)</h4>
+          <p>Construire rapidement une version imparfaite mais tangible de l'idée. "Fail fast, learn fast." Un post-it, une maquette en carton, une app en papier.</p>
+        </div>
+      </div>
+      <div class="dt-step">
+        <span class="num">5</span>
+        <div>
+          <h4>Test (Test)</h4>
+          <p>Confronter le prototype aux vrais utilisateurs. Observer sans expliquer. Itérer. Et souvent revenir à l'étape 1 avec de nouvelles informations.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>Le Design Thinking s'accompagne du modèle du <strong>Double Diamant</strong>, développé par le British Design Council en 2005 — une visualisation élégante du processus :</p>
+
+    <div class="diamond-diagram">
+      <div class="diamond-phase dp1">
+        <p class="phase-name">Découvrir</p>
+        <p>Explorer le problème. Diverger. Tout observer.</p>
+      </div>
+      <div class="diamond-phase dp2">
+        <p class="phase-name">Définir</p>
+        <p>Converger. Identifier le vrai problème à résoudre.</p>
+      </div>
+      <div class="diamond-phase dp3">
+        <p class="phase-name">Développer</p>
+        <p>Explorer des solutions. Diverger à nouveau. Prototyper.</p>
+      </div>
+      <div class="diamond-phase dp4">
+        <p class="phase-name">Délivrer</p>
+        <p>Converger vers la meilleure solution. Tester. Lancer.</p>
+      </div>
+    </div>
+
+    <blockquote>
+      "Le design thinking est une approche centrée sur l'humain pour l'innovation qui s'appuie sur la boîte à outils du designer pour intégrer les besoins humains, les possibilités technologiques et les exigences de la réussite commerciale."
+      <cite>— Tim Brown, CEO d'IDEO</cite>
+    </blockquote>
+
+    <div class="callout">
+      <strong>UCD vs Design Thinking : quelle différence ?</strong>
+      Le <strong>UCD</strong> est une <em>philosophie de conception</em> : toujours centrer ses décisions sur l'utilisateur final. <br>
+      Le <strong>Design Thinking</strong> est un <em>processus d'innovation</em> : une méthode en 5 étapes pour résoudre des problèmes complexes en partant des humains. <br><br>
+      Ils partagent le même ADN : l'empathie comme point de départ. L'un est une posture, l'autre est une méthode.
+    </div>
+  </div>
+</section>
+
+<div class="connector">↓</div>
+
+<!-- ─── ÈRE 8 ─── -->
+<section id="aujourdhui" class="era" style="--era-color: #6a4c93;">
+  <div class="container">
+    <div class="era-header">
+      <span class="era-date">2015 – Aujourd'hui</span>
+      <h2>Le Design à l'ère numérique <small>UX, service design, IA — et les nouvelles questions</small></h2>
+    </div>
+
+    <p>Aujourd'hui, le design est partout — et souvent invisible. Les meilleures interfaces sont celles qu'on ne remarque pas. Le champ s'est démultiplié en dizaines de disciplines spécialisées :</p>
+
+    <div class="concept-grid">
+      <div class="concept">
+        <p class="label">UX Design</p>
+        <p>L'expérience globale de l'utilisateur avec un produit ou service. Au-delà de l'interface : émotions, contexte, parcours.</p>
+      </div>
+      <div class="concept">
+        <p class="label">UI Design</p>
+        <p>L'interface visuelle. Les boutons, couleurs, typographies, micro-animations. La peau de l'expérience.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Service Design</p>
+        <p>Concevoir l'ensemble du parcours client, physique et numérique, de bout en bout.</p>
+      </div>
+      <div class="concept">
+        <p class="label">Design Systémique</p>
+        <p>Penser les impacts sociaux, environnementaux et économiques du design à grande échelle.</p>
+      </div>
+    </div>
+
+    <p>Les grandes tensions contemporaines du design :</p>
+
+    <div class="callout">
+      <strong>Design éthique vs Dark Patterns</strong>
+      Les techniques de "dark patterns" (boutons difficiles à trouver pour se désabonner, notifications manipulatrices, faux compte à rebours) montrent que le design peut être une arme de manipulation. Le mouvement "Design éthique" défend un design qui respecte l'autonomie de l'utilisateur.
+    </div>
+
+    <div class="callout" style="--era-color: #2a9d8f;">
+      <strong>L'IA redesigne le design</strong>
+      Les outils génératifs (Midjourney, Figma AI, GitHub Copilot) ne remplacent pas le designer — ils accélèrent les phases d'idéation et de prototypage. La valeur du designer se déplace vers la définition du problème et le jugement, pas l'exécution.
+    </div>
+
+    <p>Le design thinking lui-même est questionné : certains critiquent sa "<em>simplicité rassurante</em>" face à des problèmes complexes ("wicked problems"). Les nouvelles approches comme le <strong>Systems Thinking</strong> ou le <strong>Speculative Design</strong> cherchent à penser le design sur des horizons de 10, 20, 50 ans.</p>
+  </div>
+</section>
+
+<!-- FINAL RECAP -->
+<section class="final">
+  <div class="container">
+    <h2>Le fil rouge de toute cette histoire</h2>
+    <p>En 250 ans, le design est passé de la main de l'artisan à l'algorithme de l'IA. Mais une question n'a jamais changé : <strong>pour qui conçoit-on, et pourquoi ?</strong></p>
+
+    <p>La réponse la plus robuste qu'on ait trouvée jusqu'ici : <em>concevoir avec les humains, pas pour eux.</em> C'est ça, l'essence du Design Thinking et de l'UCD que tu viens de découvrir.</p>
+
+    <div class="tag-cloud">
+      <span class="tag">Vitruve · Firmitas Utilitas Venustas</span>
+      <span class="tag">Arts & Crafts · 1880</span>
+      <span class="tag">Bauhaus · 1919</span>
+      <span class="tag">La forme suit la fonction</span>
+      <span class="tag">Dieter Rams · 10 principes</span>
+      <span class="tag">Memphis Group · 1981</span>
+      <span class="tag">Don Norman · UCD · 1988</span>
+      <span class="tag">IDEO · Design Thinking · 2000</span>
+      <span class="tag">Double Diamant</span>
+      <span class="tag">Empathie → Définir → Idéer → Proto → Tester</span>
+      <span class="tag">UX / UI / Service Design</span>
+      <span class="tag">Design éthique</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
