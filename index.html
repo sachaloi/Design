@@ -1,1158 +1,497 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Histoire du Design — Cours Accéléré</title>
-  <style>
-    :root {
-      --ink: #1a1a2e;
-      --paper: #f7f4ef;
-      --accent: #e63946;
-      --gold: #f4a261;
-      --teal: #2a9d8f;
-      --violet: #6a4c93;
-      --blue: #457b9d;
-      --muted: #6b6b7b;
-      --border: #e0dbd0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactif : L'Essence et l'Histoire du Design</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --primary-color: #002b49; /* Bleu profond corporatif / conseil */
+            --accent-color: #e65f2b;  /* Orange design vibrant */
+            --success-color: #2ec4b6;
+            --error-color: #e71d36;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
 
-    body {
-      font-family: 'Georgia', serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.75;
-      font-size: 17px;
-    }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
 
-    /* HERO */
-    .hero {
-      background: var(--ink);
-      color: #fff;
-      padding: 80px 40px 60px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 40px,
-        rgba(255,255,255,.03) 40px,
-        rgba(255,255,255,.03) 80px
-      );
-    }
+        header p {
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
 
-    .hero-tag {
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
 
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      font-weight: 400;
-      letter-spacing: -1px;
-      margin-bottom: 16px;
-      position: relative;
-    }
+        /* Écrans du Quiz */
+        .quiz-screen {
+            display: none;
+        }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold);
-    }
+        .quiz-screen.active {
+            display: block;
+        }
 
-    .hero-sub {
-      font-size: 1.1rem;
-      color: #aaa;
-      max-width: 560px;
-      margin: 0 auto 36px;
-    }
+        /* Écran d'accueil */
+        #welcome-screen {
+            text-align: center;
+        }
 
-    .hero-cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 32px;
-      border-radius: 2px;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: opacity .2s;
-    }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            margin-top: 20px;
+        }
 
-    .hero-cta:hover { opacity: .85; }
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
 
-    /* NAV STICKY */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--ink);
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+        /* Barre de progression */
+        .progress-container {
+            width: 100%;
+            background-color: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
 
-    .sticky-nav a {
-      color: #999;
-      text-decoration: none;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 13px 18px;
-      white-space: nowrap;
-      transition: color .2s, background .2s;
-      border-bottom: 2px solid transparent;
-    }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
 
-    .sticky-nav a:hover {
-      color: #fff;
-      border-bottom-color: var(--gold);
-    }
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
 
-    /* LAYOUT */
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+        /* Question */
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
 
-    /* ERA SECTIONS */
-    .era {
-      padding: 72px 0 48px;
-      border-bottom: 1px solid var(--border);
-    }
+        /* Options de réponse */
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
 
-    .era:last-child { border-bottom: none; }
+        .option-item {
+            background-color: #f1f3f5;
+            padding: 16px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
 
-    .era-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      margin-bottom: 36px;
-    }
+        .option-item:hover {
+            background-color: #e9ecef;
+            border-color: #ced4da;
+        }
 
-    .era-date {
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #fff;
-      background: var(--era-color, var(--ink));
-      padding: 6px 12px;
-      border-radius: 2px;
-      white-space: nowrap;
-      margin-top: 6px;
-      flex-shrink: 0;
-    }
+        /* États après validation */
+        .option-item.correct {
+            background-color: rgba(46, 196, 182, 0.15) !important;
+            border-color: var(--success-color) !important;
+            color: #0f5132;
+            font-weight: 600;
+        }
 
-    .era h2 {
-      font-size: 2rem;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-    }
+        .option-item.wrong {
+            background-color: rgba(227, 29, 54, 0.1) !important;
+            border-color: var(--error-color) !important;
+            color: #842029;
+        }
 
-    .era h2 small {
-      display: block;
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 4px;
-    }
+        .option-item.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
 
-    .era p {
-      margin-bottom: 18px;
-      color: #2d2d3a;
-    }
+        /* Section explications */
+        .feedback-container {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
 
-    /* CALLOUT BOXES */
-    .callout {
-      border-left: 4px solid var(--era-color, var(--accent));
-      background: rgba(0,0,0,.03);
-      padding: 18px 22px;
-      margin: 28px 0;
-      border-radius: 0 4px 4px 0;
-    }
+        .feedback-container.show {
+            display: block;
+        }
 
-    .callout strong {
-      display: block;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--era-color, var(--accent));
-      margin-bottom: 8px;
-    }
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
 
-    /* QUOTE */
-    blockquote {
-      margin: 32px 0;
-      padding: 24px 28px;
-      background: var(--ink);
-      color: #f0ebe0;
-      font-style: italic;
-      font-size: 1.15rem;
-      line-height: 1.6;
-      border-radius: 4px;
-      position: relative;
-    }
+        .feedback-container.correct-feedback {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--success-color);
+        }
 
-    blockquote::before {
-      content: '"';
-      position: absolute;
-      top: -10px;
-      left: 20px;
-      font-size: 5rem;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      line-height: 1;
-      opacity: .7;
-    }
+        .feedback-container.wrong-feedback {
+            background-color: #ffebee;
+            border-left: 5px solid var(--error-color);
+        }
 
-    blockquote cite {
-      display: block;
-      margin-top: 12px;
-      font-style: normal;
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-family: 'Courier New', monospace;
-      letter-spacing: 1px;
-    }
+        /* Écran de résultats */
+        #results-screen {
+            text-align: center;
+        }
 
-    /* FIGURES ROW */
-    .figures {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin: 28px 0;
-    }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #004070);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 20px rgba(0,43,73,0.2);
+        }
 
-    .figure-card {
-      flex: 1 1 180px;
-      background: var(--ink);
-      color: #f0ebe0;
-      padding: 16px 18px;
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
+        .score-num {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
 
-    .figure-card .name {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 4px;
-      color: var(--gold);
-    }
+        .score-total {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
 
-    .figure-card .role {
-      font-size: 0.78rem;
-      font-family: 'Courier New', monospace;
-      letter-spacing: 1px;
-      color: #aaa;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
+        .verdict-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
 
-    /* KEY CONCEPT pill */
-    .concept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      margin: 28px 0;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .concept {
-      border: 1.5px solid var(--era-color, var(--border));
-      padding: 16px 18px;
-      border-radius: 4px;
-    }
-
-    .concept .label {
-      font-family: 'Courier New', monospace;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--era-color, var(--muted));
-      margin-bottom: 6px;
-    }
-
-    .concept p { margin: 0; font-size: 0.92rem; }
-
-    /* TIMELINE CONNECTOR */
-    .connector {
-      display: flex;
-      justify-content: center;
-      padding: 8px 0;
-      color: var(--border);
-      font-size: 1.5rem;
-    }
-
-    /* BIG STAT */
-    .stat-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin: 28px 0;
-    }
-
-    .stat {
-      flex: 1 1 140px;
-      text-align: center;
-      padding: 20px 16px;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 4px;
-    }
-
-    .stat .number {
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .stat .label {
-      font-size: 0.78rem;
-      font-family: 'Courier New', monospace;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #aaa;
-    }
-
-    /* SPECIAL: DOUBLE DIAMOND */
-    .diamond-diagram {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 0;
-      margin: 28px 0;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .diamond-phase {
-      padding: 18px 14px;
-      text-align: center;
-      color: #fff;
-      font-size: 0.85rem;
-    }
-
-    .diamond-phase .phase-name {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .dp1 { background: #457b9d; }
-    .dp2 { background: #2a9d8f; }
-    .dp3 { background: #f4a261; color: var(--ink); }
-    .dp4 { background: #e63946; }
-
-    /* DT PROCESS */
-    .dt-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 28px 0;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .dt-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      transition: background .15s;
-    }
-
-    .dt-step:last-child { border-bottom: none; }
-    .dt-step:hover { background: rgba(0,0,0,.03); }
-
-    .dt-step .num {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--era-color, var(--accent));
-      line-height: 1;
-      flex-shrink: 0;
-      width: 32px;
-      margin-top: 2px;
-    }
-
-    .dt-step h4 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .dt-step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-
-    /* FINAL SECTION */
-    .final {
-      background: var(--ink);
-      color: #f0ebe0;
-      padding: 72px 40px;
-      text-align: center;
-    }
-
-    .final h2 {
-      font-size: 2rem;
-      font-weight: 400;
-      margin-bottom: 20px;
-      color: var(--gold);
-    }
-
-    .final p {
-      max-width: 560px;
-      margin: 0 auto 28px;
-      color: #bbb;
-      font-size: 1.05rem;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .tag {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.15);
-      color: #ddd;
-      padding: 8px 16px;
-      border-radius: 2px;
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      .era-header { flex-direction: column; gap: 10px; }
-      .diamond-diagram { grid-template-columns: 1fr 1fr; }
-      .sticky-nav { justify-content: flex-start; }
-      .hero { padding: 60px 24px 40px; }
-    }
-  </style>
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            header h1 { font-size: 1.8rem; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-tag">Cours accéléré · Design</p>
-  <h1>L'Histoire du Design<br><em>de l'artisan au designer thinking</em></h1>
-  <p class="hero-sub">Tu viens de découvrir le Design Thinking et l'UCD ? Voici comment on en est arrivé là — en moins d'une heure de lecture.</p>
-  <a href="#artisanat" class="hero-cta">Commencer le voyage →</a>
-</section>
+    <header>
+        <h1>Le Design au-delà du Vernis</h1>
+        <p>Testez vos connaissances sur l'histoire, la valeur business et l'essence stratégique du design.</p>
+    </header>
 
-<!-- NAV -->
-<nav class="sticky-nav">
-  <a href="#artisanat">Artisanat</a>
-  <a href="#revolution">Révolution</a>
-  <a href="#bauhaus">Bauhaus</a>
-  <a href="#fonctionnalisme">Fonctionnalisme</a>
-  <a href="#postmoderne">Post-moderne</a>
-  <a href="#ucd">UCD</a>
-  <a href="#dt">Design Thinking</a>
-  <a href="#aujourdhui">Aujourd'hui</a>
-  <a href="#quiz">Quiz</a>
-</nav>
-
-<!-- ─── ÈRE 1 ─── -->
-<section id="artisanat" class="era" style="--era-color: #8b5e3c;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">Avant 1760</span>
-      <h2>L'Artisanat & la Beauté Utile <small>Quand l'objet était fait à la main, une fois, pour quelqu'un</small></h2>
-    </div>
-
-    <p>Pendant des millénaires, « designer » un objet et le fabriquer, c'était la même chose. Le cordonnier concevait la chaussure <em>et</em> la taillait. La chaise d'un maître ébéniste était unique, adaptée à son commanditaire, matérialisée dans un matériau noble par un geste maîtrisé.</p>
-
-    <p>Il n'y avait pas encore de « design » en tant que discipline — mais les grands principes vitruviens (l'architecte romain du Ier siècle av. J.-C.) posaient déjà les trois piliers d'un bon objet :</p>
-
-    <div class="concept-grid">
-      <div class="concept">
-        <p class="label">Firmitas</p>
-        <p><strong>La solidité</strong> — l'objet doit tenir dans le temps.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Utilitas</p>
-        <p><strong>L'utilité</strong> — l'objet doit remplir sa fonction.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Venustas</p>
-        <p><strong>La beauté</strong> — l'objet doit être agréable à voir et à toucher.</p>
-      </div>
-    </div>
-
-    <p>Ce trépied conceptuel va traverser toute l'histoire du design. On le retrouvera, reformulé, jusque dans les principes UX du XXIe siècle.</p>
-
-    <div class="callout">
-      <strong>À retenir</strong>
-      Le design pré-industriel = <strong>savoir-faire + intention esthétique + usage</strong>. La conception et la fabrication sont dans les mêmes mains. Le "designer" est encore l'artisan.
-    </div>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 2 ─── -->
-<section id="revolution" class="era" style="--era-color: #c0392b;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">1760 – 1900</span>
-      <h2>La Révolution Industrielle <small>La rupture fondatrice — et la première crise du design</small></h2>
-    </div>
-
-    <p>La machine à vapeur change tout. Pour la première fois, un objet peut être produit en série, à des milliers d'exemplaires identiques. La conception (<em>design</em>) et la fabrication (<em>making</em>) se <strong>séparent</strong> définitivement. Le designer naît comme rôle distinct.</p>
-
-    <p>Mais cette révolution crée une crise immédiate : les objets de masse sont laids, mal proportionnés, surchargés d'ornements qui imitent les riches sans comprendre leur logique. La qualité s'effondre.</p>
-
-    <blockquote>
-      "Un objet bien conçu n'a pas besoin d'ornement. L'ornement est un crime."
-      <cite>— Adolf Loos, architecte viennois, 1908</cite>
-    </blockquote>
-
-    <p>La réaction ne tarde pas. En Angleterre, <strong>William Morris</strong> et le mouvement <em>Arts & Crafts</em> (1880) lancent le premier grand débat du design moderne : faut-il revenir à l'artisanat, ou apprendre à maîtriser la machine ?</p>
-
-    <div class="figures">
-      <div class="figure-card">
-        <p class="name">William Morris</p>
-        <p class="role">Arts & Crafts, 1880</p>
-        Rejette la production industrielle. Prône le retour à l'artisanat médiéval, aux matériaux naturels, à la beauté du geste. Fondateur du mouvement Arts & Crafts.
-      </div>
-      <div class="figure-card">
-        <p class="name">Peter Behrens</p>
-        <p class="role">AEG, 1907</p>
-        Considéré comme le <em>premier designer industriel</em>. Engagé par AEG, il conçoit l'identité visuelle, les affiches, les lampes, les usines. Le design d'entreprise est né.
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>Le tournant clef</strong>
-      L'industrie invente le design en séparant la conception de la fabrication. Mais elle crée aussi un problème que tout le XXe siècle va tenter de résoudre : <strong>comment faire des objets industriels qui soient beaux ET utiles ?</strong>
-    </div>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 3 ─── -->
-<section id="bauhaus" class="era" style="--era-color: #e63946;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">1919 – 1933</span>
-      <h2>Le Bauhaus <small>L'école qui a inventé le design moderne</small></h2>
-    </div>
-
-    <p>Weimar, Allemagne, 1919. Walter Gropius fonde le <strong>Bauhaus</strong> — littéralement "maison de la construction". C'est l'école la plus influente de l'histoire du design. Son principe radical : <em>réunir les arts, les métiers et la technologie</em>.</p>
-
-    <p>Fini la séparation beaux-arts / arts appliqués. Au Bauhaus, l'étudiant apprend à dessiner, à sculpter, à peindre, à tisser <em>et</em> à concevoir pour l'industrie. Chaque atelier a deux maîtres : un artiste et un artisan.</p>
-
-    <div class="stat-row">
-      <div class="stat">
-        <p class="number">14</p>
-        <p class="label">Années d'existence</p>
-      </div>
-      <div class="stat">
-        <p class="number">1300</p>
-        <p class="label">Étudiants formés</p>
-      </div>
-      <div class="stat">
-        <p class="number">∞</p>
-        <p class="label">Influence sur le monde</p>
-      </div>
-    </div>
-
-    <p>La devise est simple mais révolutionnaire : <strong>"La forme suit la fonction"</strong>. Un objet bien conçu n'a pas besoin d'ornements ajoutés : sa beauté émerge de la parfaite adéquation entre sa forme et son usage.</p>
-
-    <blockquote>
-      "Le but ultime de toute activité créatrice est l'architecture."
-      <cite>— Walter Gropius, manifeste du Bauhaus, 1919</cite>
-    </blockquote>
-
-    <div class="figures">
-      <div class="figure-card">
-        <p class="name">Walter Gropius</p>
-        <p class="role">Fondateur, 1919</p>
-        Architecte et pédagogue. Fusionne arts et artisanat dans une école unique. Pensée le design comme synthèse de toutes les disciplines créatives.
-      </div>
-      <div class="figure-card">
-        <p class="name">Marcel Breuer</p>
-        <p class="role">Mobilier</p>
-        Invente la chaise tubulaire en acier en s'inspirant du guidon de vélo. Design et industrie enfin réconciliés.
-      </div>
-      <div class="figure-card">
-        <p class="name">Herbert Bayer</p>
-        <p class="role">Typographie</p>
-        Crée des systèmes typographiques universels. Ancêtre de l'identité visuelle moderne.
-      </div>
-    </div>
-
-    <p>Le Bauhaus est fermé en 1933 par les nazis. Mais ses professeurs fuient aux États-Unis et en Europe, disséminant ses principes partout. C'est la diaspora créative la plus fertile du XXe siècle.</p>
-
-    <div class="callout">
-      <strong>L'héritage Bauhaus dans ton quotidien</strong>
-      L'IKEA, le MacBook, la police Helvetica, les applications mobiles au design épuré : tout ça hérite directement de l'esthétique Bauhaus. <strong>Moins mais mieux. Forme = fonction.</strong>
-    </div>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 4 ─── -->
-<section id="fonctionnalisme" class="era" style="--era-color: #457b9d;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">1940 – 1970</span>
-      <h2>Le Fonctionnalisme & le Style International <small>Le design s'industrialise, se mondialise… et se déhumanise</small></h2>
-    </div>
-
-    <p>L'après-guerre est une période de reconstruction massive. Le design se met au service de la société : logements, mobilier, produits du quotidien — tout doit être fonctionnel, reproductible, accessible. C'est le triomphe du <strong>style international</strong>.</p>
-
-    <p>Les designers américains comme <strong>Charles et Ray Eames</strong> explorent les nouveaux matériaux (bois moulé, fibre de verre, plastique) pour créer des meubles à la fois beaux et abordables. En Europe, Dieter Rams chez Braun développe ses fameux <strong>10 principes du bon design</strong>.</p>
-
-    <blockquote>
-      "Un bon design est aussi peu de design que possible."
-      <cite>— Dieter Rams</cite>
-    </blockquote>
-
-    <div class="concept-grid">
-      <div class="concept">
-        <p class="label">Bon design est</p>
-        <p>Innovant · Utile · Esthétique · Compréhensible · Discret · Honnête · Durable · Minutieux · Écologique · <strong>Simple</strong></p>
-      </div>
-      <div class="concept">
-        <p class="label">Influence directe</p>
-        <p>Jony Ive, chief designer d'Apple, cite Dieter Rams comme son influence principale. L'iPhone doit beaucoup à l'esthétique Braun des années 60.</p>
-      </div>
-    </div>
-
-    <p>Mais à la fin des années 60, une critique monte : ce design fonctionnaliste est <em>froid</em>, <em>déshumanisé</em>, <em>arrogant</em>. Il impose une vision du monde à l'utilisateur plutôt que de s'adapter à lui. Le gratin des designers décide ce qui est beau. L'utilisateur subit.</p>
-
-    <div class="callout">
-      <strong>Le problème fondateur de l'UCD</strong>
-      Le fonctionnalisme part du principe que le designer sait mieux que l'utilisateur ce dont il a besoin. C'est contre cette arrogance que naîtront, 20 ans plus tard, le User-Centered Design et le Design Thinking.
-    </div>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 5 ─── -->
-<section id="postmoderne" class="era" style="--era-color: #6a4c93;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">1970 – 1990</span>
-      <h2>Le Post-modernisme <small>La rébellion contre la perfection froide</small></h2>
-    </div>
-
-    <p>Les années 70 sont une décennie de remise en cause. "Less is more", le mantra moderniste, est retourné en dérision : "Less is a bore" (Venturi). Le design s'autorise enfin à jouer, à ironiquer, à être impur.</p>
-
-    <p>En Italie, le groupe <strong>Memphis</strong> (fondé par Ettore Sottsass en 1981) explose tous les codes : couleurs criardes, formes géométriques absurdes, matières lamifiées kitsch. C'est un manifeste anti-fonctionnaliste. Un choc esthétique mondial.</p>
-
-    <div class="figures">
-      <div class="figure-card">
-        <p class="name">Ettore Sottsass</p>
-        <p class="role">Memphis Group, 1981</p>
-        "La bibliothèque Carlton" — une étagère en forme de créature alien. Inutilisable ou presque. Provocatrice. Mais libératrice.
-      </div>
-      <div class="figure-card">
-        <p class="name">Philippe Starck</p>
-        <p class="role">Design star, 1980s</p>
-        Rend le design grand public, narratif, séduisant. Son presse-citron Juicy Salif est inutilisable mais iconique. Il démocratise l'objet culturel.
-      </div>
-    </div>
-
-    <p>Le post-modernisme libère le design de la dictature de la fonction pure — mais il ne résout pas non plus la question centrale : <em>qui est l'utilisateur, et qu'est-ce qu'il veut vraiment ?</em> Cette question sera la grande obsession de la décennie suivante.</p>
-
-    <div class="callout">
-      <strong>Ce que le post-modernisme a appris au design</strong>
-      Un objet a une <strong>dimension émotionnelle et culturelle</strong> irréductible à son utilité. Le design communique des valeurs, raconte des histoires. Cette idée sera fondamentale dans l'UX design des années 2000.
-    </div>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 6 ─── -->
-<section id="ucd" class="era" style="--era-color: #2a9d8f;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">1986 – 2000</span>
-      <h2>Le User-Centered Design <small>Mettre l'humain au centre — enfin</small></h2>
-    </div>
-
-    <p>En 1986, un ingénieur cognitif chez Apple publie un livre qui va changer le monde du design. Son nom : <strong>Don Norman</strong>. Le livre : <em>The Design of Everyday Things</em> (1988).</p>
-
-    <p>Sa thèse est simple et radicale : <strong>si l'utilisateur fait une erreur, c'est la faute du designer, pas de l'utilisateur.</strong> Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design de la porte qui est mauvais.</p>
-
-    <blockquote>
-      "Quand les gens font des erreurs avec les objets, ils se disent qu'ils sont stupides. En réalité, c'est le design qui est stupide."
-      <cite>— Don Norman, The Design of Everyday Things</cite>
-    </blockquote>
-
-    <div class="concept-grid">
-      <div class="concept">
-        <p class="label">Affordance</p>
-        <p>Un objet doit <em>suggérer</em> son usage. Une poignée invite à saisir. Un bouton invite à appuyer.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Feedback</p>
-        <p>Toute action doit produire une réponse visible ou audible. L'utilisateur doit savoir ce qu'il a fait.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Modèle mental</p>
-        <p>Le design doit correspondre à la façon dont l'utilisateur <em>pense</em> que l'objet fonctionne.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Mapping</p>
-        <p>La relation entre contrôles et effets doit être intuitive. Les boutons de gauche commandent ce qui est à gauche.</p>
-      </div>
-    </div>
-
-    <p>Ces concepts fondent le <strong>User-Centered Design (UCD)</strong> : une méthode de conception qui place l'utilisateur au cœur du processus, avec des cycles d'observation, de prototypage et de test itératifs.</p>
-
-    <div class="callout">
-      <strong>Le principe fondamental de l'UCD</strong>
-      1. Observer les vrais utilisateurs dans leur vrai contexte. <br>
-      2. Définir leurs vrais besoins (pas ce qu'ils disent vouloir, mais ce dont ils ont vraiment besoin). <br>
-      3. Prototyper des solutions. <br>
-      4. Tester et itérer. <br>
-      5. Recommencer.
-    </div>
-
-    <p>En parallèle, l'essor du <strong>Web et des interfaces numériques</strong> dans les années 90 crée un nouveau champ : l'<strong>UX Design</strong> (User Experience Design). Pour la première fois, le produit n'est plus physique — c'est une expérience. Et l'expérience, par définition, est centrée sur celui qui la vit.</p>
-  </div>
-</section>
-
-<div class="connector">↓</div>
-
-<!-- ─── ÈRE 7 ─── -->
-<section id="dt" class="era" style="--era-color: #f4a261;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">2000 – 2015</span>
-      <h2>Le Design Thinking <small>Transformer la méthode du designer en outil universel</small></h2>
-    </div>
-
-    <p>À l'aube des années 2000, une question émerge dans les grandes entreprises et écoles de management : <em>comment innover face à des problèmes complexes ?</em> La réponse vient du design.</p>
-
-    <p><strong>IDEO</strong>, cabinet de design fondé par David Kelley à Palo Alto, et la <strong>d.school de Stanford</strong> formalisent une approche : le <em>Design Thinking</em>. L'idée : les designers ont développé des façons de penser et de résoudre des problèmes que tout le monde peut apprendre et appliquer — pas seulement pour concevoir des objets, mais pour résoudre n'importe quel problème complexe.</p>
-
-    <div class="dt-steps" style="--era-color: #f4a261;">
-      <div class="dt-step">
-        <span class="num">1</span>
-        <div>
-          <h4>Empathie (Empathize)</h4>
-          <p>Observer, interviewer, se mettre dans la peau de l'utilisateur. Suspendre ses propres certitudes. Comprendre le problème vécu, pas le problème supposé.</p>
+    <div class="container">
+        
+        <div id="welcome-screen" class="quiz-screen active">
+            <h2 style="margin-bottom: 15px; color: var(--primary-color);">Êtes-vous prêt à bousculer vos clichés ?</h2>
+            <p style="color: #495057; margin-bottom: 25px;">Ce quiz évalue votre compréhension du rôle stratégique du design. Loin d'être un simple habillage esthétique, découvrez comment il est devenu une discipline fondamentale de résolution de problèmes complexes.</p>
+            <button class="btn" id="start-btn">Démarrer le Quiz</button>
         </div>
-      </div>
-      <div class="dt-step">
-        <span class="num">2</span>
-        <div>
-          <h4>Définition (Define)</h4>
-          <p>Synthétiser les observations en un énoncé de problème actionnable. Le fameux "Comment pourrions-nous…?" (How Might We). Définir le bon problème, c'est déjà 50% de la solution.</p>
+
+        <div id="question-screen" class="quiz-screen">
+            <div class="quiz-info">
+                <span id="question-counter">Question 1 sur 5</span>
+                <span id="score-live">Score : 0</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-text" id="question-text">
+                Chargement de la question...
+            </div>
+
+            <ul class="options-list" id="options-list">
+                </ul>
+
+            <div class="feedback-container" id="feedback-box">
+                <div class="feedback-title" id="feedback-title">Bonne réponse !</div>
+                <p id="feedback-text">Explication détaillée provenant de la documentation.</p>
+                <button class="btn" id="next-btn" style="margin-top: 15px; padding: 10px 20px; font-size: 1rem;">Continuer</button>
+            </div>
         </div>
-      </div>
-      <div class="dt-step">
-        <span class="num">3</span>
-        <div>
-          <h4>Idéation (Ideate)</h4>
-          <p>Générer un maximum d'idées sans filtre ni jugement. Quantité avant qualité. Le jugement tue la créativité ; on l'applique après, pas pendant.</p>
+
+        <div id="results-screen" class="quiz-screen">
+            <h2>Quiz Terminé !</h2>
+            <div class="score-circle">
+                <span class="score-num" id="final-score">0</span>
+                <span class="score-total">sur 5</span>
+            </div>
+            <div class="verdict-text" id="verdict-text">Pas mal du tout !</div>
+            <p id="verdict-desc" style="color: #495057; margin-bottom: 30px;"></p>
+            <button class="btn" id="restart-btn">Recommencer</button>
         </div>
-      </div>
-      <div class="dt-step">
-        <span class="num">4</span>
-        <div>
-          <h4>Prototype (Prototype)</h4>
-          <p>Construire rapidement une version imparfaite mais tangible de l'idée. "Fail fast, learn fast." Un post-it, une maquette en carton, une app en papier.</p>
-        </div>
-      </div>
-      <div class="dt-step">
-        <span class="num">5</span>
-        <div>
-          <h4>Test (Test)</h4>
-          <p>Confronter le prototype aux vrais utilisateurs. Observer sans expliquer. Itérer. Et souvent revenir à l'étape 1 avec de nouvelles informations.</p>
-        </div>
-      </div>
+
     </div>
 
-    <p>Le Design Thinking s'accompagne du modèle du <strong>Double Diamant</strong>, développé par le British Design Council en 2005 — une visualisation élégante du processus :</p>
+    <script>
+        // Banque de données des questions du Quiz
+        const quizData = [
+            {
+                question: "Selon la définition stratégique moderne, quel est l'objectif premier du design lorsqu'il fonctionne correctement ?",
+                options: [
+                    "Ajouter un supplément esthétique attractif en fin de projet.",
+                    "Augmenter la qualité d'une décision avant d'augmenter la qualité d'une forme.",
+                    "Organiser des ateliers créatifs colorés avec des post-its pour motiver les équipes.",
+                    "Réduire les coûts de production en remplaçant les ingénieurs."
+                ],
+                correct: 1,
+                explanation: "Le design sert d'abord à augmenter la qualité d'une décision avant d'augmenter la qualité d'une forme. Quand il fonctionne bien, il réduit le risque de construire la mauvaise chose, améliore l'usage, clarifie l'expérience vécue et aligne le frontstage avec le backstage."
+            },
+            {
+                question: "Quelle école, fondée en 1919 par Walter Gropius, a théorisé l'unification de l'art, de l'artisanat et de la technologie industrielle ?",
+                options: [
+                    "L'école des Arts & Crafts",
+                    "Le Streamline Moderne",
+                    "Le Bauhaus",
+                    "L'École d'Ulm"
+                ],
+                correct: 2,
+                explanation: "Le Bauhaus, fondé en 1919, a formulé l'idée de réunir l'art, l'artisanat et la technologie pour produire une conception à la fois utile, cohérente et industrialisable. Son mantra emblématique devint 'La forme suit la fonction'."
+            },
+            {
+                question: "À quoi correspond le 'Backstage' dans la cartographie d'un Service Design (Service Blueprint) ?",
+                options: [
+                    "Les coulisses de l'organisation (processus, outils, équipes internes) invisibles pour le client mais indispensables.",
+                    "La partie du site web accessible uniquement après s'être connecté.",
+                    "Le design de la scène arrière lors des présentations clients.",
+                    "L'historique des anciennes versions obsolètes d'un produit."
+                ],
+                correct: 0,
+                explanation: "Le service design aligne le frontstage (visible par le client) avec le backstage (les processus, systèmes, outils et rôles internes qui permettent réellement au service de tenir ses promesses dans la durée)."
+            },
+            {
+                question: "Qu'entend Victor Papanek lorsqu'il écrit dans son livre phare que 'le design est l'ennemi des décisions aveugles' ?",
+                options: [
+                    "Le design doit ignorer totalement les données financières.",
+                    "Le design oblige à confronter une stratégie à des usages réels, à des contraintes de service et à des preuves solides du terrain.",
+                    "Les concepteurs doivent créer des produits uniquement pour les personnes souffrant de déficiences visuelles.",
+                    "Toutes les décisions de l'entreprise doivent être prises de façon anonyme."
+                ],
+                correct: 1,
+                explanation: "Dans 'Design pour un monde réel', le design est vu comme un outil de confrontation du réel. Il s'oppose aux décisions prises en chambre sur la base de la simple opinion du décideur le mieux payé (HiPPO), en apportant des preuves d'usage."
+            },
+            {
+                question: "Quel déplacement majeur a connu l'histoire du design depuis la révolution industrielle jusqu'à aujourd'hui ?",
+                options: [
+                    "Il s'est concentré uniquement sur le graphisme numérique.",
+                    "Son centre de gravité s'est déplacé de l'objet manufacturé vers les systèmes, l'interaction, l'expérience et enfin les services et les organisations.",
+                    "Il a abandonné la rigueur industrielle pour redevenir un simple artisanat artistique.",
+                    "Il a délaissé les besoins humains au profit exclusif des algorithmes de vente."
+                ],
+                correct: 1,
+                explanation: "L'histoire du design n'est pas une suite de styles mais une succession de déplacements du problème : de l'objet physique vers les systèmes de produits, l'interaction (UX), puis les services et la transformation des organisations."
+            }
+        ];
 
-    <div class="diamond-diagram">
-      <div class="diamond-phase dp1">
-        <p class="phase-name">Découvrir</p>
-        <p>Explorer le problème. Diverger. Tout observer.</p>
-      </div>
-      <div class="diamond-phase dp2">
-        <p class="phase-name">Définir</p>
-        <p>Converger. Identifier le vrai problème à résoudre.</p>
-      </div>
-      <div class="diamond-phase dp3">
-        <p class="phase-name">Développer</p>
-        <p>Explorer des solutions. Diverger à nouveau. Prototyper.</p>
-      </div>
-      <div class="diamond-phase dp4">
-        <p class="phase-name">Délivrer</p>
-        <p>Converger vers la meilleure solution. Tester. Lancer.</p>
-      </div>
-    </div>
+        // Variables d'état du quiz
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
 
-    <blockquote>
-      "Le design thinking est une approche centrée sur l'humain pour l'innovation qui s'appuie sur la boîte à outils du designer pour intégrer les besoins humains, les possibilités technologiques et les exigences de la réussite commerciale."
-      <cite>— Tim Brown, CEO d'IDEO</cite>
-    </blockquote>
+        // Éléments du DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
 
-    <div class="callout">
-      <strong>UCD vs Design Thinking : quelle différence ?</strong>
-      Le <strong>UCD</strong> est une <em>philosophie de conception</em> : toujours centrer ses décisions sur l'utilisateur final. <br>
-      Le <strong>Design Thinking</strong> est un <em>processus d'innovation</em> : une méthode en 5 étapes pour résoudre des problèmes complexes en partant des humains. <br><br>
-      Ils partagent le même ADN : l'empathie comme point de départ. L'un est une posture, l'autre est une méthode.
-    </div>
-  </div>
-</section>
+        const questionText = document.getElementById('question-text');
+        const optionsList = document.getElementById('options-list');
+        const questionCounter = document.getElementById('question-counter');
+        const scoreLive = document.getElementById('score-live');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
 
-<div class="connector">↓</div>
+        const finalScore = document.getElementById('final-score');
+        const verdictText = document.getElementById('verdict-text');
+        const verdictDesc = document.getElementById('verdict-desc');
 
-<!-- ─── ÈRE 8 ─── -->
-<section id="aujourdhui" class="era" style="--era-color: #6a4c93;">
-  <div class="container">
-    <div class="era-header">
-      <span class="era-date">2015 – Aujourd'hui</span>
-      <h2>Le Design à l'ère numérique <small>UX, service design, IA — et les nouvelles questions</small></h2>
-    </div>
+        // Événements
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', goToNextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
 
-    <p>Aujourd'hui, le design est partout — et souvent invisible. Les meilleures interfaces sont celles qu'on ne remarque pas. Le champ s'est démultiplié en dizaines de disciplines spécialisées :</p>
+        // Fonctions
+        function startQuiz() {
+            welcomeScreen.classList.remove('active');
+            questionScreen.classList.add('active');
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
 
-    <div class="concept-grid">
-      <div class="concept">
-        <p class="label">UX Design</p>
-        <p>L'expérience globale de l'utilisateur avec un produit ou service. Au-delà de l'interface : émotions, contexte, parcours.</p>
-      </div>
-      <div class="concept">
-        <p class="label">UI Design</p>
-        <p>L'interface visuelle. Les boutons, couleurs, typographies, micro-animations. La peau de l'expérience.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Service Design</p>
-        <p>Concevoir l'ensemble du parcours client, physique et numérique, de bout en bout.</p>
-      </div>
-      <div class="concept">
-        <p class="label">Design Systémique</p>
-        <p>Penser les impacts sociaux, environnementaux et économiques du design à grande échelle.</p>
-      </div>
-    </div>
+        function loadQuestion() {
+            hasAnswered = false;
+            feedbackBox.classList.remove('show');
+            optionsList.innerHTML = '';
+            
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Mettre à jour les textes
+            questionText.textContent = currentQuestion.question;
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1} sur ${quizData.length}`;
+            scoreLive.textContent = `Score : ${score}`;
+            
+            // Calculer la progression
+            const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
 
-    <p>Les grandes tensions contemporaines du design :</p>
+            // Générer les boutons d'options
+            currentQuestion.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.textContent = option;
+                li.addEventListener('click', () => selectOption(index, li));
+                optionsList.appendChild(li);
+            });
+        }
 
-    <div class="callout">
-      <strong>Design éthique vs Dark Patterns</strong>
-      Les techniques de "dark patterns" (boutons difficiles à trouver pour se désabonner, notifications manipulatrices, faux compte à rebours) montrent que le design peut être une arme de manipulation. Le mouvement "Design éthique" défend un design qui respecte l'autonomie de l'utilisateur.
-    </div>
+        function selectOption(selectedIndex, selectedElement) {
+            if (hasAnswered) return;
+            hasAnswered = true;
 
-    <div class="callout" style="--era-color: #2a9d8f;">
-      <strong>L'IA redesigne le design</strong>
-      Les outils génératifs (Midjourney, Figma AI, GitHub Copilot) ne remplacent pas le designer — ils accélèrent les phases d'idéation et de prototypage. La valeur du designer se déplace vers la définition du problème et le jugement, pas l'exécution.
-    </div>
+            const currentQuestion = quizData[currentQuestionIndex];
+            const correctIndex = currentQuestion.correct;
+            const allOptions = optionsList.children;
 
-    <p>Le design thinking lui-même est questionné : certains critiquent sa "<em>simplicité rassurante</em>" face à des problèmes complexes ("wicked problems"). Les nouvelles approches comme le <strong>Systems Thinking</strong> ou le <strong>Speculative Design</strong> cherchent à penser le design sur des horizons de 10, 20, 50 ans.</p>
-  </div>
-</section>
+            // Bloquer toutes les options et afficher le résultat
+            for (let i = 0; i < allOptions.length; i++) {
+                allOptions[i].classList.add('disabled');
+                if (i === correctIndex) {
+                    allOptions[i].classList.add('correct');
+                }
+            }
 
-<!-- FINAL RECAP -->
-<section class="final">
-  <div class="container">
-    <h2>Le fil rouge de toute cette histoire</h2>
-    <p>En 250 ans, le design est passé de la main de l'artisan à l'algorithme de l'IA. Mais une question n'a jamais changé : <strong>pour qui conçoit-on, et pourquoi ?</strong></p>
+            if (selectedIndex === correctIndex) {
+                // Bonne réponse
+                score++;
+                scoreLive.textContent = `Score : ${score}`;
+                feedbackBox.className = 'feedback-container correct-feedback show';
+                feedbackTitle.textContent = "✓ Excellent !";
+            } else {
+                // Mauvaise réponse
+                selectedElement.classList.add('wrong');
+                feedbackBox.className = 'feedback-container wrong-feedback show';
+                feedbackTitle.textContent = "✕ Ce n'est pas tout à fait ça...";
+            }
 
-    <p>La réponse la plus robuste qu'on ait trouvée jusqu'ici : <em>concevoir avec les humains, pas pour eux.</em> C'est ça, l'essence du Design Thinking et de l'UCD que tu viens de découvrir.</p>
+            feedbackText.textContent = currentQuestion.explanation;
+        }
 
-    <div class="tag-cloud">
-      <span class="tag">Vitruve · Firmitas Utilitas Venustas</span>
-      <span class="tag">Arts & Crafts · 1880</span>
-      <span class="tag">Bauhaus · 1919</span>
-      <span class="tag">La forme suit la fonction</span>
-      <span class="tag">Dieter Rams · 10 principes</span>
-      <span class="tag">Memphis Group · 1981</span>
-      <span class="tag">Don Norman · UCD · 1988</span>
-      <span class="tag">IDEO · Design Thinking · 2000</span>
-      <span class="tag">Double Diamant</span>
-      <span class="tag">Empathie → Définir → Idéer → Proto → Tester</span>
-      <span class="tag">UX / UI / Service Design</span>
-      <span class="tag">Design éthique</span>
-    </div>
-  </div>
-</section>
+        function goToNextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
 
+        function showResults() {
+            // Remplir la barre à 100% à la fin
+            progressBar.style.width = '100%';
+            
+            questionScreen.classList.remove('active');
+            resultsScreen.classList.add('active');
+            
+            finalScore.textContent = score;
+            
+            // Textes de verdicts personnalisés
+            if (score === quizData.length) {
+                verdictText.textContent = "Parfait ! Expert en Design Stratégique.";
+                verdictDesc.textContent = "Vous avez parfaitement assimilé l'essence du design. Vous savez faire la différence entre l'habillage cosmétique et l'ingénierie systémique centrée utilisateur.";
+            } else if (score >= 3) {
+                verdictText.textContent = "Très bon score !";
+                verdictDesc.textContent = "Vous comprenez les bases solides de la discipline et l'évolution historique globale. Encore un petit effort de lecture pour déjouer tous les pièges cosmétiques !";
+            } else {
+                verdictText.textContent = "À approfondir.";
+                verdictDesc.textContent = "Le design cache bien son jeu. Relisez vos guides : rappelez-vous qu'un design fort sert à réduire les risques business et à clarifier l'expérience humaine avant tout.";
+            }
+        }
+
+        function restartQuiz() {
+            resultsScreen.classList.remove('active');
+            startQuiz();
+        }
+    </script>
 </body>
 </html>
-
-<!-- ─── QUIZ ─── -->
-<section id="quiz" style="background: #f0ebe0; padding: 72px 0 80px;">
-  <div class="container">
-
-    <div style="text-align:center; margin-bottom: 48px;">
-      <p style="font-family:'Courier New',monospace; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Ancrage des connaissances</p>
-      <h2 style="font-size:2rem; font-weight:400; letter-spacing:-0.5px;">Quiz Final</h2>
-      <p style="color:var(--muted); margin-top:10px;">10 questions pour vérifier que les grandes idées sont bien fixées.</p>
-    </div>
-
-    <div id="quiz-container"></div>
-
-    <div id="quiz-result" style="display:none; text-align:center; padding: 40px 24px; background:var(--ink); border-radius:6px; color:#f0ebe0; margin-top:40px;">
-      <p id="result-emoji" style="font-size:3rem; margin-bottom:12px;"></p>
-      <p id="result-score" style="font-size:2.2rem; font-weight:700; color:var(--gold); margin-bottom:8px;"></p>
-      <p id="result-label" style="font-size:1.1rem; color:#bbb; margin-bottom:28px;"></p>
-      <button onclick="resetQuiz()" style="background:var(--gold); color:var(--ink); border:none; padding:12px 32px; font-family:'Courier New',monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border-radius:2px;">Recommencer</button>
-    </div>
-
-  </div>
-</section>
-
-<style>
-  .quiz-q { background:#fff; border-radius:6px; padding:28px 28px 22px; margin-bottom:20px; border:1.5px solid var(--border); }
-  .quiz-q.answered { pointer-events:none; }
-  .q-number { font-family:'Courier New',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
-  .q-text { font-size:1.05rem; font-weight:600; margin-bottom:20px; line-height:1.4; }
-  .q-options { display:flex; flex-direction:column; gap:10px; }
-  .q-option { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border:1.5px solid var(--border); border-radius:4px; cursor:pointer; font-size:0.95rem; transition:background .15s,border-color .15s; text-align:left; background:transparent; color:var(--ink); font-family:Georgia,serif; line-height:1.5; }
-  .q-option:hover { background:#f7f4ef; border-color:#bbb; }
-  .q-option.correct { background:#e8f7f0; border-color:#2a9d8f; color:#1a5c52; }
-  .q-option.wrong { background:#fdecea; border-color:#e63946; color:#8b1c23; }
-  .opt-letter { font-family:'Courier New',monospace; font-size:11px; font-weight:700; background:var(--border); color:var(--muted); padding:2px 7px; border-radius:2px; flex-shrink:0; margin-top:2px; transition:background .15s,color .15s; }
-  .q-option.correct .opt-letter { background:#2a9d8f; color:#fff; }
-  .q-option.wrong .opt-letter { background:#e63946; color:#fff; }
-  .q-feedback { display:none; margin-top:14px; padding:12px 16px; border-radius:4px; font-size:0.88rem; line-height:1.55; }
-  .q-feedback.show { display:block; }
-  .q-feedback.good { background:#e8f7f0; color:#1a5c52; border-left:3px solid #2a9d8f; }
-  .q-feedback.bad  { background:#fdecea; color:#8b1c23; border-left:3px solid #e63946; }
-  #submit-quiz { display:block; margin:36px auto 0; background:var(--ink); color:#fff; border:none; padding:14px 40px; font-family:'Courier New',monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border-radius:2px; transition:opacity .2s; }
-  #submit-quiz:disabled { opacity:.4; cursor:not-allowed; }
-  #submit-quiz:not(:disabled):hover { opacity:.85; }
-  .progress-bar-wrap { background:var(--border); border-radius:99px; height:6px; margin-bottom:36px; overflow:hidden; }
-  .progress-bar-fill { height:100%; background:#2a9d8f; border-radius:99px; width:0%; transition:width .4s ease; }
-</style>
-
-<script>
-const questions = [
-  {
-    q: "Vitruve (Ier siècle av. J.-C.) posait trois piliers d'un bon objet. Lequel de ces termes latins n'en fait PAS partie ?",
-    opts: ["Firmitas (solidité)", "Venustas (beauté)", "Claritas (clarté)", "Utilitas (utilité)"],
-    answer: 2,
-    good: "✓ Exact ! Les trois piliers vitruviens sont Firmitas, Utilitas et Venustas. Claritas est un terme de rhétorique médiévale, pas de Vitruve.",
-    bad: "Les trois piliers vitruviens sont Firmitas (solidité), Utilitas (utilité) et Venustas (beauté). Claritas n'en fait pas partie."
-  },
-  {
-    q: "Qu'est-ce que la Révolution industrielle a fondamentalement changé dans le processus de design ?",
-    opts: ["Elle a rendu les objets plus beaux grâce aux machines.", "Elle a séparé la conception (design) de la fabrication, créant le rôle de designer.", "Elle a mis fin à l'artisanat en Europe.", "Elle a inventé le concept d'identité de marque."],
-    answer: 1,
-    good: "✓ Exactement ! Avant l'industrie, concevoir et fabriquer étaient la même chose. La machine a séparé ces deux actes — et en séparant la conception, elle a inventé le métier de designer.",
-    bad: "La grande rupture de la révolution industrielle est la séparation entre conception et fabrication. Avant, l'artisan faisait les deux. Après, le designer conçoit, l'ouvrier fabrique."
-  },
-  {
-    q: "Le Bauhaus a été fondé en 1919 par :",
-    opts: ["Adolf Loos", "Walter Gropius", "Marcel Breuer", "Peter Behrens"],
-    answer: 1,
-    good: "✓ Bravo ! Walter Gropius fonde le Bauhaus à Weimar en 1919. Adolf Loos est l'auteur de 'L'ornement est un crime'.",
-    bad: "C'est Walter Gropius qui fonde le Bauhaus à Weimar en 1919. Loos, Breuer et Behrens sont des contemporains influents, pas des fondateurs."
-  },
-  {
-    q: "Quelle est la devise centrale du Bauhaus et du mouvement moderniste ?",
-    opts: ["L'ornement est un crime.", "Less is a bore.", "La forme suit la fonction.", "Un bon design est aussi peu de design que possible."],
-    answer: 2,
-    good: "✓ Parfait ! 'La forme suit la fonction' est le manifeste du modernisme. 'Less is a bore' est la réplique post-moderne de Venturi, et la dernière formule vient de Dieter Rams.",
-    bad: "'La forme suit la fonction' est la devise centrale du Bauhaus et du modernisme. 'L'ornement est un crime' vient d'Adolf Loos. 'Less is a bore' est la réplique post-moderne de Venturi."
-  },
-  {
-    q: "Quel est le principe le plus célèbre de Dieter Rams, designer chez Braun dans les années 60 ?",
-    opts: ["Un bon design est coloré et joyeux.", "Un bon design est aussi peu de design que possible.", "Un bon design est révolutionnaire.", "Un bon design dure dans le temps."],
-    answer: 1,
-    good: "✓ C'est ça ! 'Un bon design est aussi peu de design que possible' est le dixième principe de Rams. Son esthétique épurée a directement inspiré Jony Ive et l'iPhone.",
-    bad: "Le principe le plus célèbre de Rams est : 'Un bon design est aussi peu de design que possible.' Ce minimalisme fonctionnel a inspiré directement le design Apple."
-  },
-  {
-    q: "Le groupe Memphis (Ettore Sottsass, 1981) représente quelle rupture ?",
-    opts: ["Le retour à l'artisanat et aux matériaux naturels.", "L'application du design thinking aux objets du quotidien.", "La rébellion post-moderne contre le fonctionnalisme froid, avec des formes et couleurs exubérantes.", "La naissance du design UX et des interfaces numériques."],
-    answer: 2,
-    good: "✓ Exact ! Memphis est une réaction violente contre la rigueur fonctionnaliste. Couleurs criardes, formes absurdes, matières kitsch — un manifeste anti-fonctionnaliste libérateur.",
-    bad: "Le groupe Memphis est une rébellion post-moderne contre le fonctionnalisme : couleurs criardes, formes exubérantes, matières kitsch. C'est le contre-pied radical du 'less is more' moderniste."
-  },
-  {
-    q: "Don Norman publie 'The Design of Everyday Things' en 1988. Quelle est sa thèse centrale ?",
-    opts: ["Les utilisateurs doivent apprendre à utiliser correctement les objets.", "Si l'utilisateur fait une erreur, c'est la faute du designer, pas de l'utilisateur.", "Les objets du quotidien sont trop compliqués parce que la technologie évolue trop vite.", "Le bon design est réservé aux produits de luxe."],
-    answer: 1,
-    good: "✓ Exactement ! Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design de la porte qui est mauvais. La responsabilité est toujours côté designer.",
-    bad: "La thèse de Norman : si l'utilisateur fait une erreur, c'est la faute du designer. Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design qui est mauvais."
-  },
-  {
-    q: "Dans le Design Thinking (méthode IDEO / Stanford d.school), quelle est la première étape du processus ?",
-    opts: ["Idéation", "Prototypage", "Empathie", "Définition du problème"],
-    answer: 2,
-    good: "✓ Bravo ! L'Empathie vient en premier : observer, interviewer, se mettre dans la peau de l'utilisateur. Sans cette étape, on risque de résoudre le mauvais problème.",
-    bad: "La première étape est l'Empathie : observer les vrais utilisateurs dans leur vrai contexte, sans préjugés. Ce n'est qu'après qu'on peut correctement Définir le problème."
-  },
-  {
-    q: "Quelle est la différence fondamentale entre l'UCD et le Design Thinking ?",
-    opts: ["L'UCD est réservé au numérique, le Design Thinking s'applique aux objets physiques.", "L'UCD est une philosophie (toujours centrer ses décisions sur l'utilisateur), le Design Thinking est une méthode d'innovation en 5 étapes.", "Le Design Thinking est plus ancien que l'UCD.", "Il n'y a pas de différence : ce sont deux noms pour la même chose."],
-    answer: 1,
-    good: "✓ Parfait ! L'UCD est une posture, une philosophie. Le Design Thinking est un processus structuré (Empathie → Définir → Idéer → Prototyper → Tester) applicable à tout problème complexe.",
-    bad: "L'UCD est une philosophie de conception : toujours partir des besoins réels de l'utilisateur. Le Design Thinking est une méthode en 5 étapes pour innover. L'un est une posture, l'autre un processus."
-  },
-  {
-    q: "Le modèle du 'Double Diamant' (British Design Council, 2005) représente :",
-    opts: ["Deux phases successives : d'abord comprendre le problème (diverger puis converger), ensuite trouver la solution (diverger puis converger).", "Deux designers qui travaillent en parallèle sur le même problème.", "Une méthode pour évaluer la qualité d'un objet selon forme et fonction.", "Le cycle de vie d'un produit, de sa conception à son obsolescence."],
-    answer: 0,
-    good: "✓ Exact ! Le Double Diamant visualise deux cycles divergence/convergence : Découvrir → Définir (le bon problème), puis Développer → Délivrer (la bonne solution).",
-    bad: "Le Double Diamant décrit deux cycles divergence/convergence : d'abord explorer et cadrer le problème (Découvrir → Définir), ensuite explorer et choisir une solution (Développer → Délivrer)."
-  }
-];
-
-let userAnswers = new Array(questions.length).fill(null);
-let answered = new Array(questions.length).fill(false);
-
-function buildQuiz() {
-  const container = document.getElementById('quiz-container');
-  container.innerHTML = '';
-
-  const pbWrap = document.createElement('div');
-  pbWrap.className = 'progress-bar-wrap';
-  const pbFill = document.createElement('div');
-  pbFill.className = 'progress-bar-fill';
-  pbFill.id = 'pb-fill';
-  pbWrap.appendChild(pbFill);
-  container.appendChild(pbWrap);
-
-  questions.forEach((q, qi) => {
-    const block = document.createElement('div');
-    block.className = 'quiz-q';
-    block.id = 'q-' + qi;
-
-    const num = document.createElement('p');
-    num.className = 'q-number';
-    num.textContent = 'Question ' + (qi + 1) + ' / ' + questions.length;
-
-    const text = document.createElement('p');
-    text.className = 'q-text';
-    text.textContent = q.q;
-
-    const opts = document.createElement('div');
-    opts.className = 'q-options';
-
-    ['A','B','C','D'].forEach((letter, oi) => {
-      const btn = document.createElement('button');
-      btn.className = 'q-option';
-      btn.innerHTML = '<span class="opt-letter">' + letter + '</span>' + q.opts[oi];
-      btn.onclick = () => selectAnswer(qi, oi);
-      opts.appendChild(btn);
-    });
-
-    const feedback = document.createElement('div');
-    feedback.className = 'q-feedback';
-    feedback.id = 'fb-' + qi;
-
-    block.appendChild(num);
-    block.appendChild(text);
-    block.appendChild(opts);
-    block.appendChild(feedback);
-    container.appendChild(block);
-  });
-
-  const submitBtn = document.createElement('button');
-  submitBtn.id = 'submit-quiz';
-  submitBtn.textContent = 'Voir mes résultats';
-  submitBtn.disabled = true;
-  submitBtn.onclick = showResults;
-  container.appendChild(submitBtn);
-
-  updateProgress();
-}
-
-function selectAnswer(qi, oi) {
-  if (answered[qi]) return;
-  answered[qi] = true;
-  userAnswers[qi] = oi;
-
-  const block = document.getElementById('q-' + qi);
-  const optBtns = block.querySelectorAll('.q-option');
-  const fb = document.getElementById('fb-' + qi);
-  const q = questions[qi];
-
-  block.classList.add('answered');
-
-  optBtns.forEach((btn, idx) => {
-    if (idx === q.answer) btn.classList.add('correct');
-    else if (idx === oi && oi !== q.answer) btn.classList.add('wrong');
-  });
-
-  const isCorrect = oi === q.answer;
-  fb.textContent = isCorrect ? q.good : q.bad;
-  fb.className = 'q-feedback show ' + (isCorrect ? 'good' : 'bad');
-
-  updateProgress();
-
-  const allAnswered = answered.every(Boolean);
-  document.getElementById('submit-quiz').disabled = !allAnswered;
-
-  const next = document.getElementById('q-' + (qi + 1));
-  if (next) setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
-}
-
-function updateProgress() {
-  const count = answered.filter(Boolean).length;
-  const fill = document.getElementById('pb-fill');
-  if (fill) fill.style.width = (count / questions.length * 100) + '%';
-}
-
-function showResults() {
-  const score = userAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].answer ? 1 : 0), 0);
-  const pct = Math.round(score / questions.length * 100);
-  let emoji, label;
-  if (pct === 100) { emoji = '🏆'; label = 'Score parfait ! Tu as tout assimilé.'; }
-  else if (pct >= 80) { emoji = '🎯'; label = 'Excellent ! Quelques petites nuances à revoir.'; }
-  else if (pct >= 60) { emoji = '💪'; label = 'Pas mal ! Relis les sections sur tes erreurs.'; }
-  else if (pct >= 40) { emoji = '📖'; label = 'Le cours mérite une deuxième lecture.'; }
-  else { emoji = '🌱'; label = "C'est un début ! L'histoire du design n'a qu'à bien se tenir."; }
-
-  document.getElementById('result-emoji').textContent = emoji;
-  document.getElementById('result-score').textContent = score + ' / ' + questions.length + '  (' + pct + '%)';
-  document.getElementById('result-label').textContent = label;
-
-  const result = document.getElementById('quiz-result');
-  result.style.display = 'block';
-  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  document.getElementById('submit-quiz').style.display = 'none';
-}
-
-function resetQuiz() {
-  userAnswers = new Array(questions.length).fill(null);
-  answered = new Array(questions.length).fill(false);
-  document.getElementById('quiz-result').style.display = 'none';
-  buildQuiz();
-  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-buildQuiz();
-</script>
