@@ -477,6 +477,7 @@
   <a href="#ucd">UCD</a>
   <a href="#dt">Design Thinking</a>
   <a href="#aujourdhui">Aujourd'hui</a>
+  <a href="#quiz">Quiz</a>
 </nav>
 
 <!-- ─── ÈRE 1 ─── -->
@@ -908,3 +909,250 @@
 
 </body>
 </html>
+
+<!-- ─── QUIZ ─── -->
+<section id="quiz" style="background: #f0ebe0; padding: 72px 0 80px;">
+  <div class="container">
+
+    <div style="text-align:center; margin-bottom: 48px;">
+      <p style="font-family:'Courier New',monospace; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Ancrage des connaissances</p>
+      <h2 style="font-size:2rem; font-weight:400; letter-spacing:-0.5px;">Quiz Final</h2>
+      <p style="color:var(--muted); margin-top:10px;">10 questions pour vérifier que les grandes idées sont bien fixées.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div id="quiz-result" style="display:none; text-align:center; padding: 40px 24px; background:var(--ink); border-radius:6px; color:#f0ebe0; margin-top:40px;">
+      <p id="result-emoji" style="font-size:3rem; margin-bottom:12px;"></p>
+      <p id="result-score" style="font-size:2.2rem; font-weight:700; color:var(--gold); margin-bottom:8px;"></p>
+      <p id="result-label" style="font-size:1.1rem; color:#bbb; margin-bottom:28px;"></p>
+      <button onclick="resetQuiz()" style="background:var(--gold); color:var(--ink); border:none; padding:12px 32px; font-family:'Courier New',monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border-radius:2px;">Recommencer</button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .quiz-q { background:#fff; border-radius:6px; padding:28px 28px 22px; margin-bottom:20px; border:1.5px solid var(--border); }
+  .quiz-q.answered { pointer-events:none; }
+  .q-number { font-family:'Courier New',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .q-text { font-size:1.05rem; font-weight:600; margin-bottom:20px; line-height:1.4; }
+  .q-options { display:flex; flex-direction:column; gap:10px; }
+  .q-option { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border:1.5px solid var(--border); border-radius:4px; cursor:pointer; font-size:0.95rem; transition:background .15s,border-color .15s; text-align:left; background:transparent; color:var(--ink); font-family:Georgia,serif; line-height:1.5; }
+  .q-option:hover { background:#f7f4ef; border-color:#bbb; }
+  .q-option.correct { background:#e8f7f0; border-color:#2a9d8f; color:#1a5c52; }
+  .q-option.wrong { background:#fdecea; border-color:#e63946; color:#8b1c23; }
+  .opt-letter { font-family:'Courier New',monospace; font-size:11px; font-weight:700; background:var(--border); color:var(--muted); padding:2px 7px; border-radius:2px; flex-shrink:0; margin-top:2px; transition:background .15s,color .15s; }
+  .q-option.correct .opt-letter { background:#2a9d8f; color:#fff; }
+  .q-option.wrong .opt-letter { background:#e63946; color:#fff; }
+  .q-feedback { display:none; margin-top:14px; padding:12px 16px; border-radius:4px; font-size:0.88rem; line-height:1.55; }
+  .q-feedback.show { display:block; }
+  .q-feedback.good { background:#e8f7f0; color:#1a5c52; border-left:3px solid #2a9d8f; }
+  .q-feedback.bad  { background:#fdecea; color:#8b1c23; border-left:3px solid #e63946; }
+  #submit-quiz { display:block; margin:36px auto 0; background:var(--ink); color:#fff; border:none; padding:14px 40px; font-family:'Courier New',monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border-radius:2px; transition:opacity .2s; }
+  #submit-quiz:disabled { opacity:.4; cursor:not-allowed; }
+  #submit-quiz:not(:disabled):hover { opacity:.85; }
+  .progress-bar-wrap { background:var(--border); border-radius:99px; height:6px; margin-bottom:36px; overflow:hidden; }
+  .progress-bar-fill { height:100%; background:#2a9d8f; border-radius:99px; width:0%; transition:width .4s ease; }
+</style>
+
+<script>
+const questions = [
+  {
+    q: "Vitruve (Ier siècle av. J.-C.) posait trois piliers d'un bon objet. Lequel de ces termes latins n'en fait PAS partie ?",
+    opts: ["Firmitas (solidité)", "Venustas (beauté)", "Claritas (clarté)", "Utilitas (utilité)"],
+    answer: 2,
+    good: "✓ Exact ! Les trois piliers vitruviens sont Firmitas, Utilitas et Venustas. Claritas est un terme de rhétorique médiévale, pas de Vitruve.",
+    bad: "Les trois piliers vitruviens sont Firmitas (solidité), Utilitas (utilité) et Venustas (beauté). Claritas n'en fait pas partie."
+  },
+  {
+    q: "Qu'est-ce que la Révolution industrielle a fondamentalement changé dans le processus de design ?",
+    opts: ["Elle a rendu les objets plus beaux grâce aux machines.", "Elle a séparé la conception (design) de la fabrication, créant le rôle de designer.", "Elle a mis fin à l'artisanat en Europe.", "Elle a inventé le concept d'identité de marque."],
+    answer: 1,
+    good: "✓ Exactement ! Avant l'industrie, concevoir et fabriquer étaient la même chose. La machine a séparé ces deux actes — et en séparant la conception, elle a inventé le métier de designer.",
+    bad: "La grande rupture de la révolution industrielle est la séparation entre conception et fabrication. Avant, l'artisan faisait les deux. Après, le designer conçoit, l'ouvrier fabrique."
+  },
+  {
+    q: "Le Bauhaus a été fondé en 1919 par :",
+    opts: ["Adolf Loos", "Walter Gropius", "Marcel Breuer", "Peter Behrens"],
+    answer: 1,
+    good: "✓ Bravo ! Walter Gropius fonde le Bauhaus à Weimar en 1919. Adolf Loos est l'auteur de 'L'ornement est un crime'.",
+    bad: "C'est Walter Gropius qui fonde le Bauhaus à Weimar en 1919. Loos, Breuer et Behrens sont des contemporains influents, pas des fondateurs."
+  },
+  {
+    q: "Quelle est la devise centrale du Bauhaus et du mouvement moderniste ?",
+    opts: ["L'ornement est un crime.", "Less is a bore.", "La forme suit la fonction.", "Un bon design est aussi peu de design que possible."],
+    answer: 2,
+    good: "✓ Parfait ! 'La forme suit la fonction' est le manifeste du modernisme. 'Less is a bore' est la réplique post-moderne de Venturi, et la dernière formule vient de Dieter Rams.",
+    bad: "'La forme suit la fonction' est la devise centrale du Bauhaus et du modernisme. 'L'ornement est un crime' vient d'Adolf Loos. 'Less is a bore' est la réplique post-moderne de Venturi."
+  },
+  {
+    q: "Quel est le principe le plus célèbre de Dieter Rams, designer chez Braun dans les années 60 ?",
+    opts: ["Un bon design est coloré et joyeux.", "Un bon design est aussi peu de design que possible.", "Un bon design est révolutionnaire.", "Un bon design dure dans le temps."],
+    answer: 1,
+    good: "✓ C'est ça ! 'Un bon design est aussi peu de design que possible' est le dixième principe de Rams. Son esthétique épurée a directement inspiré Jony Ive et l'iPhone.",
+    bad: "Le principe le plus célèbre de Rams est : 'Un bon design est aussi peu de design que possible.' Ce minimalisme fonctionnel a inspiré directement le design Apple."
+  },
+  {
+    q: "Le groupe Memphis (Ettore Sottsass, 1981) représente quelle rupture ?",
+    opts: ["Le retour à l'artisanat et aux matériaux naturels.", "L'application du design thinking aux objets du quotidien.", "La rébellion post-moderne contre le fonctionnalisme froid, avec des formes et couleurs exubérantes.", "La naissance du design UX et des interfaces numériques."],
+    answer: 2,
+    good: "✓ Exact ! Memphis est une réaction violente contre la rigueur fonctionnaliste. Couleurs criardes, formes absurdes, matières kitsch — un manifeste anti-fonctionnaliste libérateur.",
+    bad: "Le groupe Memphis est une rébellion post-moderne contre le fonctionnalisme : couleurs criardes, formes exubérantes, matières kitsch. C'est le contre-pied radical du 'less is more' moderniste."
+  },
+  {
+    q: "Don Norman publie 'The Design of Everyday Things' en 1988. Quelle est sa thèse centrale ?",
+    opts: ["Les utilisateurs doivent apprendre à utiliser correctement les objets.", "Si l'utilisateur fait une erreur, c'est la faute du designer, pas de l'utilisateur.", "Les objets du quotidien sont trop compliqués parce que la technologie évolue trop vite.", "Le bon design est réservé aux produits de luxe."],
+    answer: 1,
+    good: "✓ Exactement ! Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design de la porte qui est mauvais. La responsabilité est toujours côté designer.",
+    bad: "La thèse de Norman : si l'utilisateur fait une erreur, c'est la faute du designer. Quand tu pousses une porte qui s'ouvre en tirant, ce n'est pas toi qui es stupide — c'est le design qui est mauvais."
+  },
+  {
+    q: "Dans le Design Thinking (méthode IDEO / Stanford d.school), quelle est la première étape du processus ?",
+    opts: ["Idéation", "Prototypage", "Empathie", "Définition du problème"],
+    answer: 2,
+    good: "✓ Bravo ! L'Empathie vient en premier : observer, interviewer, se mettre dans la peau de l'utilisateur. Sans cette étape, on risque de résoudre le mauvais problème.",
+    bad: "La première étape est l'Empathie : observer les vrais utilisateurs dans leur vrai contexte, sans préjugés. Ce n'est qu'après qu'on peut correctement Définir le problème."
+  },
+  {
+    q: "Quelle est la différence fondamentale entre l'UCD et le Design Thinking ?",
+    opts: ["L'UCD est réservé au numérique, le Design Thinking s'applique aux objets physiques.", "L'UCD est une philosophie (toujours centrer ses décisions sur l'utilisateur), le Design Thinking est une méthode d'innovation en 5 étapes.", "Le Design Thinking est plus ancien que l'UCD.", "Il n'y a pas de différence : ce sont deux noms pour la même chose."],
+    answer: 1,
+    good: "✓ Parfait ! L'UCD est une posture, une philosophie. Le Design Thinking est un processus structuré (Empathie → Définir → Idéer → Prototyper → Tester) applicable à tout problème complexe.",
+    bad: "L'UCD est une philosophie de conception : toujours partir des besoins réels de l'utilisateur. Le Design Thinking est une méthode en 5 étapes pour innover. L'un est une posture, l'autre un processus."
+  },
+  {
+    q: "Le modèle du 'Double Diamant' (British Design Council, 2005) représente :",
+    opts: ["Deux phases successives : d'abord comprendre le problème (diverger puis converger), ensuite trouver la solution (diverger puis converger).", "Deux designers qui travaillent en parallèle sur le même problème.", "Une méthode pour évaluer la qualité d'un objet selon forme et fonction.", "Le cycle de vie d'un produit, de sa conception à son obsolescence."],
+    answer: 0,
+    good: "✓ Exact ! Le Double Diamant visualise deux cycles divergence/convergence : Découvrir → Définir (le bon problème), puis Développer → Délivrer (la bonne solution).",
+    bad: "Le Double Diamant décrit deux cycles divergence/convergence : d'abord explorer et cadrer le problème (Découvrir → Définir), ensuite explorer et choisir une solution (Développer → Délivrer)."
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+let answered = new Array(questions.length).fill(false);
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  const pbWrap = document.createElement('div');
+  pbWrap.className = 'progress-bar-wrap';
+  const pbFill = document.createElement('div');
+  pbFill.className = 'progress-bar-fill';
+  pbFill.id = 'pb-fill';
+  pbWrap.appendChild(pbFill);
+  container.appendChild(pbWrap);
+
+  questions.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'quiz-q';
+    block.id = 'q-' + qi;
+
+    const num = document.createElement('p');
+    num.className = 'q-number';
+    num.textContent = 'Question ' + (qi + 1) + ' / ' + questions.length;
+
+    const text = document.createElement('p');
+    text.className = 'q-text';
+    text.textContent = q.q;
+
+    const opts = document.createElement('div');
+    opts.className = 'q-options';
+
+    ['A','B','C','D'].forEach((letter, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'q-option';
+      btn.innerHTML = '<span class="opt-letter">' + letter + '</span>' + q.opts[oi];
+      btn.onclick = () => selectAnswer(qi, oi);
+      opts.appendChild(btn);
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'q-feedback';
+    feedback.id = 'fb-' + qi;
+
+    block.appendChild(num);
+    block.appendChild(text);
+    block.appendChild(opts);
+    block.appendChild(feedback);
+    container.appendChild(block);
+  });
+
+  const submitBtn = document.createElement('button');
+  submitBtn.id = 'submit-quiz';
+  submitBtn.textContent = 'Voir mes résultats';
+  submitBtn.disabled = true;
+  submitBtn.onclick = showResults;
+  container.appendChild(submitBtn);
+
+  updateProgress();
+}
+
+function selectAnswer(qi, oi) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  userAnswers[qi] = oi;
+
+  const block = document.getElementById('q-' + qi);
+  const optBtns = block.querySelectorAll('.q-option');
+  const fb = document.getElementById('fb-' + qi);
+  const q = questions[qi];
+
+  block.classList.add('answered');
+
+  optBtns.forEach((btn, idx) => {
+    if (idx === q.answer) btn.classList.add('correct');
+    else if (idx === oi && oi !== q.answer) btn.classList.add('wrong');
+  });
+
+  const isCorrect = oi === q.answer;
+  fb.textContent = isCorrect ? q.good : q.bad;
+  fb.className = 'q-feedback show ' + (isCorrect ? 'good' : 'bad');
+
+  updateProgress();
+
+  const allAnswered = answered.every(Boolean);
+  document.getElementById('submit-quiz').disabled = !allAnswered;
+
+  const next = document.getElementById('q-' + (qi + 1));
+  if (next) setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+}
+
+function updateProgress() {
+  const count = answered.filter(Boolean).length;
+  const fill = document.getElementById('pb-fill');
+  if (fill) fill.style.width = (count / questions.length * 100) + '%';
+}
+
+function showResults() {
+  const score = userAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].answer ? 1 : 0), 0);
+  const pct = Math.round(score / questions.length * 100);
+  let emoji, label;
+  if (pct === 100) { emoji = '🏆'; label = 'Score parfait ! Tu as tout assimilé.'; }
+  else if (pct >= 80) { emoji = '🎯'; label = 'Excellent ! Quelques petites nuances à revoir.'; }
+  else if (pct >= 60) { emoji = '💪'; label = 'Pas mal ! Relis les sections sur tes erreurs.'; }
+  else if (pct >= 40) { emoji = '📖'; label = 'Le cours mérite une deuxième lecture.'; }
+  else { emoji = '🌱'; label = "C'est un début ! L'histoire du design n'a qu'à bien se tenir."; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-score').textContent = score + ' / ' + questions.length + '  (' + pct + '%)';
+  document.getElementById('result-label').textContent = label;
+
+  const result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('submit-quiz').style.display = 'none';
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  answered = new Array(questions.length).fill(false);
+  document.getElementById('quiz-result').style.display = 'none';
+  buildQuiz();
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+buildQuiz();
+</script>
